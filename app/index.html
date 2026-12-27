@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>leanr app</title>
+<meta name="description" content="Supply SOL or USDC to earn. Borrow against what you supply. Priced by Pyth.">
+<meta name="theme-color" content="#1A0716">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="leanr home"><svg viewBox="200 150 640 700" aria-hidden="true"><defs><clipPath id="lg"><rect x="0" y="0" width="1024" height="790"/></clipPath></defs><rect x="600" y="215" width="170" height="575" fill="#C2189C"/><g clip-path="url(#lg)"><g transform="translate(515 324.3) rotate(14)"><path d="M-85 0 A85 85 0 0 1 85 0 V700 H-85 Z" fill="currentColor"/></g></g></svg><span>leanr</span></a>
+    <nav class="nav" aria-label="App">
+      <a href="#markets" class="on">Markets</a>
+      <a href="#position">Position</a>
+      <a href="/">Site</a>
+    </nav>
+    <div class="top-actions">
+      <div class="wwrap">
+        <button class="wbtn" id="wbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="wallets"><span id="wbtn-t">Connect wallet</span></button>
+        <div class="wpop" id="wpop" hidden>
+          <p><span id="wname"></span> connected</p>
+          <button id="wcopy" type="button">Copy address</button>
+          <button id="wdis" type="button">Disconnect</button>
+        </div>
+        <div class="wallets" id="wallets" hidden></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap app">
+  <section class="head">
+    <div>
+      <h1>Supply, borrow, repay.</h1>
+      <p class="sub">One market, two reserves: SOL and USDC. Supply to earn the borrow rate. Borrow against what you supply.</p>
+    </div>
+    <dl class="totals">
+      <div><dt>Total supplied</dt><dd id="t-sup">...</dd></div>
+      <div><dt>Total borrowed</dt><dd id="t-bor">...</dd></div>
+      <div><dt>Utilization</dt><dd id="t-util">...</dd></div>
+    </dl>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="card" id="markets">
+        <header class="card-h"><h2>Markets</h2><span class="meta" id="pxage"></span></header>
+        <div class="mk-head"><span>Asset</span><span>Supplied</span><span>Borrowed</span><span>Utilization</span><span>Supply APR</span><span>Borrow APR</span></div>
+        
+        <div class="mk-row" data-a="0" role="button" tabindex="0">
+          <div class="c-asset"><img class="ai ai-sol" src="sol.png" alt="" width="32" height="32"><div><b>SOL</b><span>Borrow up to 70%</span></div></div>
+          <div class="c-num"><b id="r0-sup">...</b><span id="r0-supusd"></span></div>
+          <div class="c-num"><b id="r0-bor">...</b><span id="r0-borusd"></span></div>
+          <div class="c-util"><b id="r0-util">...</b><i class="ubar"><i id="r0-bar"></i></i></div>
+          <div class="c-rate"><b id="r0-sapr">...</b></div>
+          <div class="c-rate"><b id="r0-bapr">...</b></div>
+          <div class="c-act"><button class="mini" data-go="supply" data-a="0">Supply</button><button class="mini" data-go="borrow" data-a="0">Borrow</button></div>
+        </div>
+        
+        <div class="mk-row" data-a="1" role="button" tabindex="0">
+          <div class="c-asset"><img class="ai ai-usdc" src="usdc.png" alt="" width="32" height="32"><div><b>USDC</b><span>Borrow up to 80%</span></div></div>
+          <div class="c-num"><b id="r1-sup">...</b><span id="r1-supusd"></span></div>
+          <div class="c-num"><b id="r1-bor">...</b><span id="r1-borusd"></span></div>
+          <div class="c-util"><b id="r1-util">...</b><i class="ubar"><i id="r1-bar"></i></i></div>
+          <div class="c-rate"><b id="r1-sapr">...</b></div>
+          <div class="c-rate"><b id="r1-bapr">...</b></div>
+          <div class="c-act"><button class="mini" data-go="supply" data-a="1">Supply</button><button class="mini" data-go="borrow" data-a="1">Borrow</button></div>
+        </div>
+      </section>
+
+      <section class="card" id="position">
+        <header class="card-h"><h2>Your position</h2><span class="meta" id="p-addr"></span></header>
+        <div class="pp-off">
+          <p>Connect a wallet to see what you supply and borrow.</p>
+          <button class="btn-ink connect-cta" type="button">Connect wallet</button>
+        </div>
+        <div class="pp-on">
+          <div class="pp-grid">
+            <div class="pp-table">
+              <div class="pp-head"><span>Asset</span><span>Supplied</span><span>Borrowed</span></div>
+              
+          <div class="pp-row">
+            <div class="c-asset"><img class="ai ai-sol" src="sol.png" alt="" width="32" height="32"><div><b>SOL</b></div></div>
+            <div class="c-num"><b id="p0-sup">0</b><span id="p0-supusd">$0.00</span></div>
+            <div class="c-num"><b id="p0-debt">0</b><span id="p0-debtusd">$0.00</span></div>
+          </div>
+              
+          <div class="pp-row">
+            <div class="c-asset"><img class="ai ai-usdc" src="usdc.png" alt="" width="32" height="32"><div><b>USDC</b></div></div>
+            <div class="c-num"><b id="p1-sup">0</b><span id="p1-supusd">$0.00</span></div>
+            <div class="c-num"><b id="p1-debt">0</b><span id="p1-debtusd">$0.00</span></div>
+          </div>
+            </div>
+            <div class="pp-health">
+              <div class="kv"><span>Collateral value</span><b id="p-col">$0.00</b></div>
+              <div class="kv"><span>Borrow limit</span><b id="p-lim">$0.00</b></div>
+              <div class="kv"><span>Borrowed</span><b id="p-debt">$0.00</b></div>
+              <div class="kv" id="p-hf-row" hidden><span>Health factor</span><b id="p-hf"></b></div>
+              <div class="meter">
+                <div class="meter-t"><span>Borrow limit used</span><b id="p-used">0.0%</b></div>
+                <div class="meter-b"><i id="p-bar"></i><em class="m-lim" title="Borrow limit"></em><em class="m-liq" id="p-liq" title="Liquidation"></em></div>
+                <div class="meter-k"><span class="k-lim">limit</span><span class="k-liq">liquidation</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card liq-card" id="liquidations">
+        <header class="card-h"><h2>Liquidations</h2><span class="meta" id="lq-meta"></span></header>
+        <div class="lq-head"><span>Position</span><span>Collateral</span><span>Debt</span><span>Health</span><span>Repay up to</span><span>You receive</span><span></span></div>
+        <div id="lq-rows"><p class="lq-empty" id="lq-empty">Checking positions...</p></div>
+        <div class="note lq-note" id="lq-note" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <section class="card curve-card">
+        <header class="card-h"><h2>Rates follow utilization</h2><span class="meta">Borrow APR by how much of a pool is lent out</span></header>
+        <div class="curve-in">
+          <div id="curve"></div>
+          <ul class="curve-notes">
+            <li><b>1%</b> base rate at 0% utilization</li>
+            <li><b>10%</b> at the 80% target</li>
+            <li><b>50%</b> when a pool is fully lent out</li>
+            <li><b>90%</b> of interest goes to suppliers, 10% stays in the pool as a reserve</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <aside class="ticket" aria-label="Supply, withdraw, borrow or repay">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-k="supply">Supply</button>
+        <button class="tab" role="tab" data-k="withdraw">Withdraw</button>
+        <button class="tab" role="tab" data-k="borrow">Borrow</button>
+        <button class="tab" role="tab" data-k="repay">Repay</button>
+      </div>
+      <div class="tk-body">
+        <div class="assets">
+          <button class="as" data-a="0" type="button"><img class="ai ai-sol" src="sol.png" alt="" width="32" height="32">SOL</button>
+          <button class="as" data-a="1" type="button"><img class="ai ai-usdc" src="usdc.png" alt="" width="32" height="32">USDC</button>
+        </div>
+        <label class="amt-box" for="amt">
+          <span class="amt-top"><span id="bal-l">Wallet</span><span id="bal-v">&mdash;</span></span>
+          <span class="amt-row"><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-label="Amount"><span class="unit" id="unit">SOL</span><button class="max" id="max" type="button">Max</button></span>
+          <span class="usd" id="usd">&nbsp;</span>
+        </label>
+        <div class="lines">
+          <div class="kv"><span id="apr-l">Supply APR</span><b id="apr-v">...</b></div>
+          <div class="kv"><span>Borrow limit used</span><b id="lim-v">&mdash;</b></div>
+        </div>
+        <p class="hint" id="hint" hidden></p>
+        <button class="go" id="go" type="button">Connect wallet</button>
+        <div class="note" id="note" role="status" aria-live="polite" hidden></div>
+      </div>
+      <dl class="tk-spec">
+        <div><dt>Borrow limit</dt><dd>SOL 70% &middot; USDC 80%</dd></div>
+        <div><dt>Liquidation at</dt><dd>SOL 78% &middot; USDC 85%</dd></div>
+        <div><dt>Prices</dt><dd>Pyth SOL/USD, USDC/USD</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <a class="brand" href="/" aria-label="leanr home"><svg viewBox="200 150 640 700" aria-hidden="true"><defs><clipPath id="lg"><rect x="0" y="0" width="1024" height="790"/></clipPath></defs><rect x="600" y="215" width="170" height="575" fill="#C2189C"/><g clip-path="url(#lg)"><g transform="translate(515 324.3) rotate(14)"><path d="M-85 0 A85 85 0 0 1 85 0 V700 H-85 Z" fill="currentColor"/></g></g></svg><span>leanr</span></a>
+    <p>Program <a href="https://explorer.solana.com/address/8ifi5NTe7tkG6FJu97fornk4LbLWemXK3TvRukfip4L8" target="_blank" rel="noopener">8ifi...p4L8</a> &middot; Market <a href="https://explorer.solana.com/address/8ejkHrXE52fyAty8HeJps27QH3T7gajVTTbJyu11XGW" target="_blank" rel="noopener">8ejk...XGW</a></p>
+    <span id="netline"></span>
+  </footer>
+</main>
+<script src="lend.js"></script>
+</body>
+</html>
